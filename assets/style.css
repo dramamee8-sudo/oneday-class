@@ -1,0 +1,194 @@
+/* 원데이 클래스 공방 — 밤 작업실에 켜진 전등 하나
+   night: 불 꺼진 작업실 / bench: 작업대 / lamp: 전등 빛 / paper: 종이 / pencil: 연필 / olive: 확인 표시 */
+:root {
+  --night: #17120E;
+  --bench: #221A14;
+  --bench-2: #2B2119;
+  --lamp: #F0B45B;
+  --lamp-soft: rgba(240, 180, 91, 0.32);
+  --paper: #F4EADB;
+  --pencil: #B5A592;
+  --olive: #A7B07E;
+  --line: rgba(244, 234, 219, 0.12);
+  --line-strong: rgba(244, 234, 219, 0.22);
+  --error: #F2A08A;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --serif: "Gowun Batang", "Nanum Myeongjo", serif;
+  --sans: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+a { color: var(--lamp); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; border-radius: 6px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+
+/* ---------- 떠 있는 메뉴 ---------- */
+.nav {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+  z-index: 20; width: min(95%, 640px);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 8px 8px 22px;
+  background: rgba(23, 18, 14, 0.72);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.nav-brand { font-family: var(--serif); font-weight: 700; color: var(--paper); text-decoration: none; font-size: 16px; }
+.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-link { color: var(--pencil); text-decoration: none; font-size: 15px; padding: 8px 12px; border-radius: 999px; }
+.nav-link:hover { color: var(--paper); }
+.nav-cta {
+  background: var(--paper); color: var(--night); text-decoration: none;
+  font-size: 15px; padding: 8px 16px; border-radius: 999px; font-weight: 700;
+}
+
+/* ---------- 첫 화면: 작업대 위에 내려온 전등 ---------- */
+.hero {
+  position: relative; min-height: 100svh;
+  display: grid; place-items: center; text-align: center;
+  padding: 120px 24px 96px; overflow: hidden;
+}
+.lamp { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; height: 100%; pointer-events: none; }
+.lamp-cord { position: absolute; top: 0; left: 50%; width: 1px; height: 17svh; background: var(--line-strong); }
+.lamp-shade {
+  position: absolute; top: 17svh; left: 50%; transform: translateX(-50%);
+  width: 84px; height: 34px; background: #3A2D22;
+  clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
+}
+.lamp-bulb {
+  position: absolute; top: calc(17svh + 30px); left: 50%; transform: translateX(-50%);
+  width: 22px; height: 11px; border-radius: 0 0 22px 22px; background: #FFE3B0;
+  box-shadow: 0 0 24px 6px rgba(255, 214, 150, 0.6);
+}
+.lamp-light {
+  position: absolute; top: calc(17svh + 20px); left: 50%; transform: translateX(-50%);
+  width: min(140vw, 1200px); height: 90svh;
+  background: radial-gradient(ellipse 50% 60% at 50% 0%, var(--lamp-soft), rgba(240, 180, 91, 0.08) 55%, transparent 75%);
+  filter: blur(12px);
+}
+.lamp-bulb, .lamp-light { animation: lamp-on 1.8s var(--ease) 0.3s both; }
+@keyframes lamp-on {
+  0% { opacity: 0; }
+  18% { opacity: 0.55; }
+  24% { opacity: 0.1; }
+  100% { opacity: 1; }
+}
+
+.hero-inner { position: relative; max-width: 760px; margin-top: 12svh; }
+.hero h1 { font-size: clamp(44px, 8.4vw, 104px); line-height: 1.08; letter-spacing: -0.04em; }
+.hero p { color: var(--pencil); font-size: 18px; max-width: 30em; margin: 28px auto 0; }
+.hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 28px; border-radius: 999px;
+  font-family: var(--sans); font-size: 17px; font-weight: 700; text-decoration: none;
+  border: 0; cursor: pointer;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s var(--ease);
+}
+.btn-lamp { background: var(--lamp); color: var(--night); box-shadow: 0 0 32px -10px var(--lamp); }
+.btn-lamp:hover { transform: translateY(-2px); box-shadow: 0 0 44px -8px var(--lamp); }
+.btn-ghost { background: transparent; color: var(--paper); border: 1px solid var(--line-strong); }
+.btn-ghost:hover { border-color: var(--paper); }
+.btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+/* ---------- 본문 공통 ---------- */
+.section { padding: 96px 24px; }
+.wrap { max-width: 680px; margin: 0 auto; }
+.section h2 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.25; }
+.section .lead { color: var(--pencil); margin: 16px 0 0; }
+
+/* 손님이 묻는 것 — 질문과 답 */
+.qa { margin: 48px 0 0; padding: 0; }
+.qa-item { padding: 28px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.qa-item:last-child { border-bottom: 1px solid var(--line); }
+.qa dt { font-family: var(--serif); font-size: 22px; font-weight: 700; }
+.qa dd { margin: 0; color: var(--pencil); }
+.qa dd strong { color: var(--paper); font-weight: 400; }
+
+/* 곧 채워질 자리 */
+.soon { background: var(--bench); }
+.soon-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
+.soon-list li { padding: 24px 28px; border: 1px dashed var(--line-strong); border-radius: 18px; }
+.soon-list h3 { font-size: 20px; }
+.soon-list p { margin: 6px 0 0; color: var(--pencil); }
+
+/* ---------- 예약 문의 폼 ---------- */
+.form { margin-top: 40px; display: grid; gap: 22px; }
+.field { display: grid; gap: 8px; }
+.field label { font-weight: 700; }
+.field .hint { color: var(--pencil); font-size: 15px; }
+.field input {
+  width: 100%; min-height: 54px; padding: 12px 18px;
+  background: var(--bench); color: var(--paper);
+  border: 1px solid var(--line-strong); border-radius: 14px;
+  font: inherit; font-size: 17px;
+}
+.field input::placeholder { color: rgba(181, 165, 146, 0.7); }
+.field input:focus { outline: none; border-color: var(--lamp); box-shadow: 0 0 0 3px rgba(240, 180, 91, 0.2); }
+.consent { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; color: var(--pencil); font-size: 15px; }
+.consent input { width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--lamp); }
+.consent strong { color: var(--paper); font-weight: 400; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { min-height: 1.75em; margin: 0; }
+.form-status.is-error { color: var(--error); }
+.form-status.is-ok { color: var(--olive); }
+
+.done {
+  margin-top: 40px; padding: 32px; border-radius: 20px;
+  background: var(--bench); border: 1px solid var(--line);
+}
+.done h3 { font-size: 26px; }
+.done p { color: var(--pencil); margin: 8px 0 0; }
+
+.phone { margin-top: 28px; color: var(--pencil); }
+
+/* ---------- 바닥 ---------- */
+.footer { border-top: 1px solid var(--line); padding: 48px 24px 64px; color: var(--pencil); font-size: 15px; }
+.footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.footer-brand { font-family: var(--serif); font-size: 22px; color: var(--paper); font-weight: 700; }
+.footer a { color: var(--pencil); }
+.footer-links { display: flex; gap: 20px; align-items: center; }
+
+/* ---------- 작은 페이지(로그인·가입·회원·방침) ---------- */
+.page { min-height: 100svh; padding: 140px 24px 80px; }
+.page-card { max-width: 440px; margin: 0 auto; }
+.page-card h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.2; }
+.page-card .lead { color: var(--pencil); margin: 12px 0 0; }
+.page-card .btn { width: 100%; }
+.page-links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+.prose { max-width: 680px; margin: 0 auto; }
+.prose h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.2; }
+.prose h2 { font-size: 24px; margin-top: 40px; }
+.prose p, .prose li { color: var(--pencil); }
+.note { padding: 20px 24px; border: 1px dashed var(--line-strong); border-radius: 16px; color: var(--pencil); }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .nav { padding-left: 18px; }
+  .nav-link { padding: 8px 6px; font-size: 14px; }
+  .nav-cta { padding: 8px 12px; font-size: 14px; }
+  .hero-actions .btn { width: 100%; }
+  .section { padding: 72px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lamp-bulb, .lamp-light { animation: none; }
+  .btn { transition: none; }
+}

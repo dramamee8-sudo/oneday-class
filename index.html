@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>원데이 클래스 공방 — 퇴근 후, 손으로 만드는 시간</title>
+  <meta name="description" content="취미를 찾는 직장인을 위한 원데이 클래스 공방. 처음이어도 괜찮아요. 원하는 날짜를 남겨 주시면 일정을 맞춰 연락드려요.">
+  <meta property="og:title" content="원데이 클래스 공방">
+  <meta property="og:description" content="퇴근 후, 손으로 만드는 시간. 원하는 날짜를 남겨 주시면 일정을 맞춰 연락드려요.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#17120E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <nav class="nav" aria-label="주 메뉴">
+    <a class="nav-brand" href="/">원데이 클래스 공방</a>
+    <div class="nav-links">
+      <a class="nav-link" href="/login.html">로그인</a>
+      <a class="nav-cta" href="#reserve">예약 문의</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="lamp" aria-hidden="true">
+      <span class="lamp-light"></span>
+      <span class="lamp-cord"></span>
+      <span class="lamp-shade"></span>
+      <span class="lamp-bulb"></span>
+    </div>
+    <div class="hero-inner">
+      <h1>퇴근 후,<br>손으로 만드는 시간</h1>
+      <p>처음이어도 괜찮아요. 원하는 날짜를 남겨 주시면 일정을 맞춰 연락드릴게요.</p>
+      <div class="hero-actions">
+        <a class="btn btn-lamp" href="#reserve">수업 예약 문의</a>
+        <a class="btn btn-ghost" href="#questions">자주 묻는 것 보기</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="questions" aria-labelledby="questions-title">
+      <div class="wrap">
+        <h2 id="questions-title">연락하기 전에 궁금한 것</h2>
+        <p class="lead">처음 오시는 분들이 가장 많이 묻는 것부터 답해 둘게요.</p>
+        <dl class="qa">
+          <div class="qa-item">
+            <dt>언제 들을 수 있나요?</dt>
+            <dd>정해진 시간표가 없어요. <strong>원하는 날짜를 남겨 주시면 그날에 맞춰</strong> 일정을 잡아 드려요. 퇴근 후 저녁이나 주말도 말씀해 주세요.</dd>
+          </div>
+          <div class="qa-item">
+            <dt>처음인데 따라갈 수 있을까요?</dt>
+            <dd><strong>처음이어도 괜찮아요.</strong> 혼자 오셔도 됩니다. 손으로 무언가를 만들어 본 적이 없어도 시작할 수 있게 함께해요.</dd>
+          </div>
+          <div class="qa-item">
+            <dt>어디에 있고, 차를 가져가도 되나요?</dt>
+            <dd>정확한 위치는 <strong>예약하신 분께 따로 알려 드려요.</strong> 주변에 주차가 어려워서 대중교통으로 오시길 권해요.</dd>
+          </div>
+          <div class="qa-item">
+            <dt>가격은 얼마인가요?</dt>
+            <dd>수업마다 달라요. <strong>문의 주시면 수업에 맞춰 안내해 드려요.</strong></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section soon" aria-labelledby="soon-title">
+      <div class="wrap">
+        <h2 id="soon-title">곧 채워질 자리</h2>
+        <p class="lead">있는 그대로만 보여 드리려고, 준비가 되는 대로 채울게요.</p>
+        <ul class="soon-list">
+          <li>
+            <h3>가르치는 사람</h3>
+            <p>강사 경력과 자격증 소개를 정리하고 있어요.</p>
+          </li>
+          <li>
+            <h3>다녀간 분들의 이야기</h3>
+            <p>첫 수강 후기를 기다리고 있어요.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="reserve" aria-labelledby="reserve-title">
+      <div class="wrap">
+        <h2 id="reserve-title">수업 예약 문의</h2>
+        <p class="lead">세 가지만 남겨 주세요. 확인 후 연락드릴게요.</p>
+
+        <form class="form" id="inquiry-form" novalidate>
+          <div class="field">
+            <label for="f-name">이름</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="50" required>
+          </div>
+          <div class="field">
+            <label for="f-contact">연락처</label>
+            <span class="hint" id="f-contact-hint">전화번호나 이메일, 편한 쪽으로 적어 주세요.</span>
+            <input id="f-contact" name="contact" type="text" autocomplete="tel" maxlength="100" aria-describedby="f-contact-hint" required>
+          </div>
+          <div class="field">
+            <label for="f-date">원하는 날짜</label>
+            <span class="hint" id="f-date-hint">대략적인 날짜나 요일, 시간대도 좋아요.</span>
+            <input id="f-date" name="message" type="text" maxlength="200" placeholder="예: 다음 주 토요일 오후, 평일 저녁" aria-describedby="f-date-hint">
+          </div>
+          <div class="trap" aria-hidden="true">
+            <label for="f-website">이 칸은 비워 두세요</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="consent">
+            <input id="f-consent" name="consent" type="checkbox" required>
+            <span><strong>개인정보 수집·이용에 동의해요. (필수)</strong><br>예약 문의에 답하려고 이름·연락처·원하는 날짜를 받아요. 보관 기간과 자세한 내용은 <a href="/privacy.html">개인정보 처리방침</a>에 있어요.</span>
+          </label>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="btn btn-lamp" type="submit" id="form-submit">예약 문의 보내기</button>
+        </form>
+
+        <div class="done" id="form-done" hidden tabindex="-1">
+          <h3>문의가 접수됐어요.</h3>
+          <p>확인 후 연락드릴게요.</p>
+        </div>
+
+        <p class="phone" id="phone-line" hidden>전화로 바로 물어보셔도 돼요. <a id="phone-link" href="#"></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span class="footer-brand">원데이 클래스 공방</span>
+      <div class="footer-links">
+        <a href="/login.html">로그인</a>
+        <a href="/privacy.html">개인정보 처리방침</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/main.js"></script>
+</body>
+</html>
