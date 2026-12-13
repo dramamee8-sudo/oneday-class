@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>로그인 — 원데이 클래스 공방</title>
+  <meta name="theme-color" content="#17120E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <nav class="nav" aria-label="주 메뉴">
+    <a class="nav-brand" href="/">원데이 클래스 공방</a>
+    <div class="nav-links"><a class="nav-cta" href="/#reserve">예약 문의</a></div>
+  </nav>
+  <main class="page">
+    <div class="page-card">
+      <h1>로그인</h1>
+      <p class="lead">회원 전용 페이지를 보려면 로그인해 주세요.</p>
+      <form class="form" id="login-form" novalidate>
+        <div class="field">
+          <label for="l-email">이메일</label>
+          <input id="l-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="l-pw">비밀번호</label>
+          <input id="l-pw" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="form-status" id="login-msg" role="status" aria-live="polite"></p>
+        <button class="btn btn-lamp" type="submit">로그인</button>
+      </form>
+      <div class="page-links">
+        <a href="/signup.html">처음이면 회원가입</a>
+        <a href="#" id="forgot" role="button">비밀번호를 잊었어요</a>
+      </div>
+    </div>
+  </main>
+  <script src="/assets/auth.js"></script>
+</body>
+</html>

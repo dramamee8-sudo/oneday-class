@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>회원 전용 — 원데이 클래스 공방</title>
+  <meta name="theme-color" content="#17120E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <nav class="nav" aria-label="주 메뉴">
+    <a class="nav-brand" href="/">원데이 클래스 공방</a>
+    <div class="nav-links"><a class="nav-cta" href="/#reserve">예약 문의</a></div>
+  </nav>
+  <main class="page">
+    <div class="page-card">
+      <p class="form-status is-error" id="m-msg" role="alert"></p>
+      <div id="members-view" hidden>
+        <h1>회원 전용</h1>
+        <p class="lead"><span id="m-email"></span> 님으로 로그인했어요.</p>
+        <p class="note" id="m-content" style="margin-top:32px"></p>
+        <div class="page-links"><button class="btn btn-ghost" id="logout" type="button">로그아웃</button></div>
+      </div>
+    </div>
+  </main>
+  <script src="/assets/auth.js"></script>
+</body>
+</html>
