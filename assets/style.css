@@ -187,6 +187,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0; letter-spac
   .section { padding: 72px 20px; }
 }
 
+.nav-brand, .nav-link, .nav-cta { white-space: nowrap; }
+@media (max-width: 380px) {
+  .nav { padding-left: 14px; }
+  .nav-brand { font-size: 14px; }
+  .nav-links .nav-link { display: none; } /* 좁은 화면에선 로그인은 바닥 메뉴로 */
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lamp-bulb, .lamp-light { animation: none; }
